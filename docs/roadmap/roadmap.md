@@ -2,7 +2,7 @@
 
 This document outlines the strategic roadmap, Minimum Viable Product (MVP) boundaries, and milestone division across all 12 phases of the **Nous Desktop Web Browser**.
 
-Detailed technical specifications for every epic (`#1`â€“`#95`) and all **230 granular PR-sized implementation issues (`#96`â€“`#325`)** are cataloged in the [Issues Index](../issues/README.md).
+Detailed technical specifications for every epic and all **230 granular PR-sized implementation tasks** across 12 phase catalogs are maintained in the [Issues Index](../issues/README.md).
 
 ---
 
