@@ -59,6 +59,8 @@ describe('WindowControls', () => {
         goForward: vi.fn().mockResolvedValue(false),
         getCapabilities: vi.fn().mockResolvedValue({ canGoBack: false, canGoForward: false }),
         onCapabilitiesChange: vi.fn().mockReturnValue(() => undefined),
+        reload: vi.fn().mockResolvedValue(true),
+        stop: vi.fn().mockResolvedValue(true),
       },
     };
 

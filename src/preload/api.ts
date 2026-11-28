@@ -5,6 +5,7 @@ import type {
   NavigationHistoryAction,
   NavigationRequest,
   NavigationStateChange,
+  ReloadOptions,
   WindowState,
 } from './types.js';
 
@@ -98,6 +99,9 @@ export function createElectronAPI(ipc: IpcBridge): ElectronAPI {
           ipc.removeListener?.('navigation:capabilities', listener);
         };
       },
+      reload: (options?: ReloadOptions) =>
+        ipc.invoke('navigation:reload', options) as Promise<boolean>,
+      stop: (tabId?: string) => ipc.invoke('navigation:stop', tabId) as Promise<boolean>,
     }),
   };
 

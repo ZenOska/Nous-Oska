@@ -42,6 +42,8 @@ describe('RendererIpcClient', () => {
       goForward: vi.fn().mockResolvedValue(true),
       getCapabilities: vi.fn().mockResolvedValue({ canGoBack: true, canGoForward: false }),
       onCapabilitiesChange: vi.fn().mockReturnValue(() => undefined),
+      reload: vi.fn().mockResolvedValue(true),
+      stop: vi.fn().mockResolvedValue(true),
     },
   });
 

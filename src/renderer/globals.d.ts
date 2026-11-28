@@ -34,6 +34,11 @@ export interface NavigationCapabilities {
   canGoForward: boolean;
 }
 
+export interface ReloadOptions {
+  tabId?: string;
+  ignoreCache?: boolean;
+}
+
 export interface ElectronAPI {
   app: {
     getVersion: () => Promise<string>;
@@ -62,6 +67,8 @@ export interface ElectronAPI {
     goForward: (action?: NavigationHistoryAction) => Promise<boolean>;
     getCapabilities: (tabId?: string) => Promise<NavigationCapabilities>;
     onCapabilitiesChange: (callback: (capabilities: NavigationCapabilities) => void) => () => void;
+    reload: (options?: ReloadOptions) => Promise<boolean>;
+    stop: (tabId?: string) => Promise<boolean>;
   };
 }
 
