@@ -1,8 +1,8 @@
 # Nous Roadmap & MVP Specification
 
-This document outlines the strategic roadmap, Minimum Viable Product (MVP) boundaries, and milestone division across all 10 phases of the **Nous Desktop Web Browser**.
+This document outlines the strategic roadmap, Minimum Viable Product (MVP) boundaries, and milestone division across all 12 phases of the **Nous Desktop Web Browser**.
 
-Detailed technical specifications for every phase item are cataloged in the [Issues Index](../issues/README.md).
+Detailed technical specifications for every epic (`#1`–`#95`) and all **230 granular PR-sized implementation issues (`#96`–`#325`)** are cataloged in the [Issues Index](../issues/README.md).
 
 ---
 
@@ -42,6 +42,8 @@ graph LR
 | **Milestone 8**  | [Phase 7: AI & Semantic Intelligence](https://github.com/ZenOska/Nous-Oska/milestone/8)           | **Planned**          | [#48](../issues/48-ai-sidebar.md) through [#52](../issues/52-ai-local-llm-support.md)                                                                         |
 | **Milestone 9**  | [Phase 8: Hardening & Performance Optimization](https://github.com/ZenOska/Nous-Oska/milestone/9) | **Planned**          | [#53](../issues/53-testing-optimization-unit-tests.md) through [#57](../issues/57-testing-optimization-performance-optimization.md)                           |
 | **Milestone 10** | [Phase 9: Production Distribution & Release](https://github.com/ZenOska/Nous-Oska/milestone/10)   | **Planned**          | [#58](../issues/58-release-windows.md) through [#63](../issues/63-release-pipeline.md)                                                                        |
+| **Milestone 11** | Phase 10: Best-of-Every-Browser Core                                                              | **Planned**          | [#64](../issues/64-command-palette-quick-launcher.md) through [#79](../issues/79-accessibility-screen-reader-high-contrast.md)                                |
+| **Milestone 12** | Phase 11: Market-First Innovations                                                                | **Planned**          | [#80](../issues/80-semantic-memory-graph-time-travel.md) through [#95](../issues/95-telemetry-zero-proof-privacy-audit-panel.md)                              |
 
 ---
 
@@ -60,7 +62,7 @@ graph LR
 - [Address Bar Controller & Security Indicator](../issues/07-browser-shell-address-bar-controller-security-indicator.md) (Closed)
 - [URL Navigation Pipeline & Error Pages](../issues/08-browser-shell-url-navigation-pipeline-error-pages.md) (Closed)
 - [Back Navigation & History State Tracker](../issues/09-browser-shell-back-navigation-history-state-tracker.md) (Closed)
-- [Forward Navigation & Stack Branching](../issues/10-browser-shell-forward-navigation-stack-branching.md) (Open)
+- [Forward Navigation & Stack Branching](../issues/10-browser-shell-forward-navigation-stack-branching.md) (Closed)
 - [Page Reload, Cache Bypass & Stop Navigation](../issues/11-browser-shell-page-reload-cache-bypass-stop-navigation.md) (Open)
 - [Tab Model, Lifecycle & View Isolation](../issues/12-browser-shell-tab-model-lifecycle-view-isolation.md) (Open)
 
@@ -131,6 +133,44 @@ graph LR
 - [Installers](../issues/61-release-installers.md)
 - [Auto Updates](../issues/62-release-auto-updates.md)
 - [Release Pipeline](../issues/63-release-pipeline.md)
+
+### Phase 10 — Best-of-Every-Browser Core _(Milestone 11)_
+
+- [Universal Command Palette (Ctrl+K)](../issues/64-command-palette-quick-launcher.md)
+- [Vertical Tabs & Collapsible Sidebar](../issues/65-vertical-tabs-collapsible-sidebar.md)
+- [Tab Hibernation & Memory Saver](../issues/66-tab-hibernation-memory-saver.md)
+- [Native Ad, Tracker & Fingerprint Blocker](../issues/67-native-ad-tracker-fingerprint-blocker.md)
+- [Glance / Peek Link Previews](../issues/68-glance-peek-link-previews.md)
+- [Unified Media Hub & Floating PiP](../issues/69-picture-in-picture-media-hub.md)
+- [Pinned Web Panels & Companion Side Apps](../issues/70-web-panels-pinned-side-apps.md)
+- [Smart Collections & Visual Web Clipper](../issues/71-collections-visual-clipper.md)
+- [Chrome MV3 Extension Compatibility](../issues/72-chrome-mv3-extension-runtime.md)
+- [PWA & Site-as-App Window Mode](../issues/73-pwa-app-mode-installer.md)
+- [Full-Page Screenshot & Annotation Studio](../issues/74-builtin-screenshot-annotation-studio.md)
+- [Local-First Credential & Passkey Vault](../issues/75-password-passkey-vault-integration.md)
+- [Opt-In Mouse Gestures & Radial Menu](../issues/76-mouse-gestures-radial-menu.md)
+- [Quick Dev Overlay & Network/JSON/JWT Inspector](../issues/77-devtools-network-har-inspector.md)
+- [Opt-In E2EE Sync (BYO Storage / P2P)](../issues/78-cross-device-e2ee-sync-protocol.md)
+- [WCAG 2.2 AA Accessibility & Keyboard Nav](../issues/79-accessibility-screen-reader-high-contrast.md)
+
+### Phase 11 — Market-First Innovations _(Milestone 12)_
+
+- [Live Semantic Memory Graph & Time-Travel Recall](../issues/80-semantic-memory-graph-time-travel.md)
+- [Visual Research Trails (Breadcrumb Tree)](../issues/81-research-trails-visual-breadcrumb-tree.md)
+- [Tab-Decay Auto-Archiver & Daily Digest](../issues/82-tab-decay-smart-digest-archiver.md)
+- [Zero-Account Multiplayer WebRTC Co-Browsing](../issues/83-multiplayer-webrtc-co-browsing-rooms.md)
+- [Programmable Page Automations & Smart Flows](../issues/84-programmable-page-automations-flows.md)
+- [Page Lens: Persistent Live DOM/CSS Remix](../issues/85-page-lens-live-dom-css-remix.md)
+- [Multi-Tab AI Synthesis & Comparison Matrix](../issues/86-multi-tab-ai-synthesis-compare.md)
+- [One-Click Zero-Trust Burner Tabs](../issues/87-zero-trust-burner-tabs.md)
+- [Adaptive Focus Mode & Dopamine Shield](../issues/88-adaptive-focus-dopamine-shield.md)
+- [Background Page-Change Watcher & Diff Alerts](../issues/89-live-page-diff-change-watcher.md)
+- [Universal Dropzone Shelf](../issues/90-universal-clipboard-dropzone-shelf.md)
+- [1-Click Offline Single-File Snapshot Archive](../issues/91-offline-first-snapshot-archive.md)
+- [Local Context-Aware Form Copilot](../issues/92-ai-form-copilot-structured-autofill.md)
+- [Nous CLI & Local IDE/Terminal Bridge](../issues/93-workspace-command-scripts-cli-bridge.md)
+- [Local-First Voice Navigation & Dictation](../issues/94-voice-whisper-local-command-mode.md)
+- [Real-Time Privacy & Telemetry-Zero Audit HUD](../issues/95-telemetry-zero-proof-privacy-audit-panel.md)
 
 <!-- # Nous Roadmap
 
