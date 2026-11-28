@@ -94,22 +94,22 @@ This directory maintains the complete, sequential specification of all project i
 
 ---
 
-## Granular PR-Sized Implementation Backlog (`Issue #96 â€“ Issue #325`)
+## Granular PR-Sized Implementation Backlog (230 Tasks across 12 Phase Catalogs)
 
-Each unresolved Epic (`#11`â€“`#12`, `#20`â€“`#95`) is broken down into **230 single-PR engineering issues (`#96`â€“`#325`)** across 12 phase catalogs (plus the **9 closed** issues `#1`, `#3`â€“`#10` = **317 total tracked items**):
+Each unresolved Epic is broken down into **230 single-PR engineering tasks** across 12 phase catalogs (assigned sequential GitHub issue numbers upon creation):
 
-| Phase Catalog | Issue Range | Count | Scope |
-| :--- | :---: | :---: | :--- |
-| [Phase 1: Browser Shell (Remaining)](./phases/phase-01-browser-shell.md) | `#96`â€“`#98` | 3 | Reload/Stop IPC & UI, `WebContentsView` isolation (`#11`â€“`#12`) |
-| [Phase 2: Tab System](./phases/phase-02-tab-system.md) | `#99`â€“`#113` | 15 | Multi-tab registry, switching, closing/reopen, favicons, shortcuts (`#20`â€“`#26`) |
-| [Phase 3: Browser Data](./phases/phase-03-browser-data.md) | `#114`â€“`#131` | 18 | SQLite + FTS5 History, Bookmarks, Downloads, Sessions, Preferences (`#27`â€“`#31`) |
-| [Phase 4: Modern UX & Customization](./phases/phase-04-modern-ux.md) | `#132`â€“`#145` | 14 | New Tab Page, Settings, Themes, Context Menus, Find Bar (`#32`â€“`#36`) |
-| [Phase 5: Privacy & Security](./phases/phase-05-privacy-security.md) | `#146`â€“`#163` | 18 | Private sessions, Permissions, Cookies, TLS Inspector, DoH, Hardening (`#37`â€“`#42`) |
-| [Phase 6: Advanced Workspaces](./phases/phase-06-advanced-browser.md) | `#164`â€“`#178` | 15 | Workspaces, Tab Groups, Split View, Reader Mode, Session Manager (`#43`â€“`#47`) |
-| [Phase 7: AI & Semantic Intelligence](./phases/phase-07-ai-intelligence.md) | `#179`â€“`#198` | 20 | AI Sidebar, Ollama/BYOK Providers, Page Summarization, RAG Q&A, Smart Search (`#48`â€“`#52`) |
-| [Phase 8: Testing & Optimization](./phases/phase-08-testing-optimization.md) | `#199`â€“`#212` | 14 | Vitest coverage, IPC integration, Playwright E2E, Fuses/ASAR audit, Perf (`#53`â€“`#57`) |
-| [Phase 9: Release & Distribution](./phases/phase-09-release-pipeline.md) | `#213`â€“`#224` | 12 | Windows/Linux/macOS installers, Signing, Onboarding, `electron-updater`, SBOM (`#58`â€“`#63`) |
-| [Phase 10: Best-of-Every-Browser Core](./phases/phase-10-best-of-every-browser.md) | `#225`â€“`#264` | 40 | Command Palette, Vertical Tabs, Tab Sleep, Native Ad/FP Blocker, Peek, PiP, MV3, E2EE Sync (`#64`â€“`#79`) |
-| [Phase 11: Market-First Innovations](./phases/phase-11-market-first-innovations.md) | `#265`â€“`#310` | 46 | Semantic Memory Graph, Research Trails, Tab-Decay Digest, WebRTC Co-Browsing, Flows, Page Lens, Burner Tabs (`#80`â€“`#95`) |
-| [Phase 12: Cross-Cutting Infrastructure](./phases/phase-12-cross-cutting-infra.md) | `#311`â€“`#325` | 15 | Typed IPC Registry, Local Logger, Zustand Store, `nous://` Protocol, Crash Recovery |
+| Phase Catalog | Task Count | Scope |
+| :--- | :---: | :--- |
+| [Phase 1: Browser Shell (Complete Mapping)](./phases/phase-01-browser-shell.md) | 3 remaining (`#11`, `#12`) | Complete Phase 0/1 mapping (`#1`, `#3`-`#12`) + Reload/Stop & `WebContentsView` isolation |
+| [Phase 2: Tab System](./phases/phase-02-tab-system.md) | 15 | Multi-tab registry, switching, closing/reopen, favicons, shortcuts (`#20`-`#26`) |
+| [Phase 3: Browser Data](./phases/phase-03-browser-data.md) | 18 | SQLite + FTS5 History, Bookmarks, Downloads, Sessions, Preferences (`#27`-`#31`) |
+| [Phase 4: Modern UX & Customization](./phases/phase-04-modern-ux.md) | 14 | New Tab Page, Settings, Themes, Context Menus, Find Bar (`#32`-`#36`) |
+| [Phase 5: Privacy & Security](./phases/phase-05-privacy-security.md) | 18 | Private sessions, Permissions, Cookies, TLS Inspector, DoH, Hardening (`#37`-`#42`) |
+| [Phase 6: Advanced Workspaces](./phases/phase-06-advanced-browser.md) | 15 | Workspaces, Tab Groups, Split View, Reader Mode, Session Manager (`#43`-`#47`) |
+| [Phase 7: AI & Semantic Intelligence](./phases/phase-07-ai-intelligence.md) | 20 | AI Sidebar, Ollama/BYOK Providers, Page Summarization, RAG Q&A, Smart Search (`#48`-`#52`) |
+| [Phase 8: Testing & Optimization](./phases/phase-08-testing-optimization.md) | 14 | Vitest coverage, IPC integration, Playwright E2E, Fuses/ASAR audit, Perf (`#53`-`#57`) |
+| [Phase 9: Release & Distribution](./phases/phase-09-release-pipeline.md) | 12 | Windows/Linux/macOS installers, Signing, Onboarding, `electron-updater`, SBOM (`#58`-`#63`) |
+| [Phase 10: Best-of-Every-Browser Core](./phases/phase-10-best-of-every-browser.md) | 40 | Command Palette, Vertical Tabs, Tab Sleep, Native Ad/FP Blocker, Peek, PiP, MV3, E2EE Sync |
+| [Phase 11: Market-First Innovations](./phases/phase-11-market-first-innovations.md) | 46 | Semantic Memory Graph, Research Trails, Tab-Decay Digest, WebRTC Co-Browsing, Flows, Page Lens, Burner Tabs |
+| [Phase 12: Cross-Cutting Infrastructure](./phases/phase-12-cross-cutting-infra.md) | 15 | Typed IPC Registry, Local Logger, Zustand Store, `nous://` Protocol, Crash Recovery |
 
