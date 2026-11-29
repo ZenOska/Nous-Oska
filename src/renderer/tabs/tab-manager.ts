@@ -25,6 +25,10 @@ export class TabManager {
       url,
       favicon: '',
       active: false,
+      isLoading: false,
+      canGoBack: false,
+      canGoForward: false,
+      createdAt: Date.now(),
     };
 
     this.tabs.set(id, tab);
@@ -54,6 +58,8 @@ export class TabManager {
       return null;
     }
 
+    const allBeforeClose = this.getAllTabs();
+    const closedIndex = allBeforeClose.findIndex((t) => t.id === id);
     const wasActive = tabToClose.active;
     this.tabs.delete(id);
     this.notify(tabToClose, 'closed');
@@ -61,7 +67,8 @@ export class TabManager {
     if (wasActive) {
       const remainingTabs = this.getAllTabs();
       if (remainingTabs.length > 0) {
-        const nextActive = remainingTabs[remainingTabs.length - 1];
+        const targetIndex = Math.min(Math.max(closedIndex, 0), remainingTabs.length - 1);
+        const nextActive = remainingTabs[targetIndex];
         this.switchTab(nextActive.id);
       } else {
         this.activeTabId = null;
@@ -70,6 +77,28 @@ export class TabManager {
     }
 
     return tabToClose;
+  }
+
+  public switchNextTab(): Tab | null {
+    const all = this.getAllTabs();
+    if (all.length === 0) return null;
+    const idx = all.findIndex((t) => t.id === this.activeTabId);
+    const nextIdx = idx === -1 ? 0 : (idx + 1) % all.length;
+    return this.switchTab(all[nextIdx].id);
+  }
+
+  public switchPrevTab(): Tab | null {
+    const all = this.getAllTabs();
+    if (all.length === 0) return null;
+    const idx = all.findIndex((t) => t.id === this.activeTabId);
+    const prevIdx = idx <= 0 ? all.length - 1 : idx - 1;
+    return this.switchTab(all[prevIdx].id);
+  }
+
+  public switchTabByIndex(index: number): Tab | null {
+    const all = this.getAllTabs();
+    if (index < 0 || index >= all.length) return null;
+    return this.switchTab(all[index].id);
   }
 
   public closeActiveTab(): Tab | null {
@@ -97,7 +126,9 @@ export class TabManager {
 
   public updateTab(
     id: number,
-    updates: Partial<Pick<Tab, 'title' | 'url' | 'favicon'>>,
+    updates: Partial<
+      Pick<Tab, 'title' | 'url' | 'favicon' | 'isLoading' | 'canGoBack' | 'canGoForward'>
+    >,
   ): Tab | undefined {
     const tab = this.tabs.get(id);
     if (!tab) {
@@ -107,6 +138,9 @@ export class TabManager {
     if (typeof updates.title === 'string') tab.title = updates.title;
     if (typeof updates.url === 'string') tab.url = updates.url;
     if (typeof updates.favicon === 'string') tab.favicon = updates.favicon;
+    if (typeof updates.isLoading === 'boolean') tab.isLoading = updates.isLoading;
+    if (typeof updates.canGoBack === 'boolean') tab.canGoBack = updates.canGoBack;
+    if (typeof updates.canGoForward === 'boolean') tab.canGoForward = updates.canGoForward;
 
     this.notify(tab, 'updated');
     return tab;

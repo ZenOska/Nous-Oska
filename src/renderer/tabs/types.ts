@@ -4,6 +4,10 @@ export interface Tab {
   url: string;
   favicon: string;
   active: boolean;
+  isLoading?: boolean;
+  canGoBack?: boolean;
+  canGoForward?: boolean;
+  createdAt?: number;
 }
 
 export type TabChangeListener = (
