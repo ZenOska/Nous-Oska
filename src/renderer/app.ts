@@ -1,6 +1,6 @@
 import { AddressBar } from './address-bar/index.js';
 import { RendererIpcClient } from './ipc/index.js';
-import { HistoryController } from './navigation/index.js';
+import { HistoryController, ReloadController } from './navigation/index.js';
 import { auditRendererContext, sanitizeNavigationUrl } from './security/index.js';
 import { TabManager } from './tabs/index.js';
 import type { Tab } from './tabs/types.js';
@@ -12,6 +12,7 @@ export class BrowserApp {
   public readonly windowControls: WindowControls;
   public readonly addressBar: AddressBar;
   public readonly historyController: HistoryController;
+  public readonly reloadController: ReloadController;
 
   private readonly iframes: Map<number, HTMLIFrameElement> = new Map();
 
@@ -84,6 +85,28 @@ export class BrowserApp {
           if (iframe) {
             try {
               iframe.contentWindow?.history.forward();
+            } catch {
+              // ignore cross-origin fallback errors
+            }
+          }
+        }
+      },
+    });
+
+    this.reloadController = new ReloadController({
+      refreshBtn: this.refreshBtn,
+      ipcClient: this.ipcClient,
+      getTabId: () => {
+        const activeTab = this.tabManager.getActiveTab();
+        return activeTab ? String(activeTab.id) : undefined;
+      },
+      onReload: () => {
+        const activeTab = this.tabManager.getActiveTab();
+        if (activeTab) {
+          const iframe = this.iframes.get(activeTab.id);
+          if (iframe) {
+            try {
+              iframe.contentWindow?.location.reload();
             } catch {
               // ignore cross-origin fallback errors
             }

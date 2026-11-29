@@ -4,6 +4,7 @@ import type {
   NavigationHistoryAction,
   NavigationRequest,
   NavigationStateChange,
+  ReloadOptions,
   WindowState,
 } from '../globals.js';
 
@@ -123,5 +124,15 @@ export class RendererIpcClient {
   ): () => void {
     const api = this.ensureApi();
     return api.navigation.onCapabilitiesChange(callback);
+  }
+
+  public async reload(options?: ReloadOptions): Promise<boolean> {
+    const api = this.ensureApi();
+    return api.navigation.reload(options);
+  }
+
+  public async stop(tabId?: string): Promise<boolean> {
+    const api = this.ensureApi();
+    return api.navigation.stop(tabId);
   }
 }

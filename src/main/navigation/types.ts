@@ -48,3 +48,11 @@ export interface NavigationCapabilities {
   canGoBack: boolean;
   canGoForward: boolean;
 }
+
+/**
+ * Options for reloading the active page.
+ */
+export interface ReloadOptions {
+  tabId?: string;
+  ignoreCache?: boolean;
+}

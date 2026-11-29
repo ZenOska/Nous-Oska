@@ -6,6 +6,7 @@ import type {
   NavigationHistoryAction,
   NavigationRequest,
   NavigationStateChange,
+  ReloadOptions,
 } from './types.js';
 import { validateNavigationUrl } from './validator.js';
 
@@ -295,6 +296,77 @@ export class NavigationController {
   }
 
   /**
+   * Reloads the active WebContents, optionally bypassing the local cache.
+   *
+   * @param options Optional reload options (`tabId`, `ignoreCache`).
+   * @returns Boolean indicating whether reload was initiated.
+   */
+  public reload(options?: ReloadOptions): boolean {
+    let webContents = this.activeWebContents;
+    if (!webContents || webContents.isDestroyed()) {
+      webContents = this.getWebContents();
+      if (webContents && !webContents.isDestroyed()) {
+        this.attachWebContents(webContents);
+      }
+    }
+
+    if (!webContents || webContents.isDestroyed()) {
+      return false;
+    }
+
+    if (options?.tabId) {
+      this.currentState.tabId = options.tabId;
+    }
+
+    this.currentState = {
+      ...this.currentState,
+      isLoading: true,
+      errorCode: undefined,
+      errorDescription: undefined,
+    };
+    this.emitStateChange();
+
+    if (options?.ignoreCache) {
+      webContents.reloadIgnoringCache();
+    } else {
+      webContents.reload();
+    }
+    return true;
+  }
+
+  /**
+   * Aborts any pending navigation on the active WebContents.
+   *
+   * @param tabId Optional tab identifier.
+   * @returns Boolean indicating whether stop was executed.
+   */
+  public stop(tabId?: string): boolean {
+    let webContents = this.activeWebContents;
+    if (!webContents || webContents.isDestroyed()) {
+      webContents = this.getWebContents();
+      if (webContents && !webContents.isDestroyed()) {
+        this.attachWebContents(webContents);
+      }
+    }
+
+    if (!webContents || webContents.isDestroyed()) {
+      return false;
+    }
+
+    if (tabId) {
+      this.currentState.tabId = tabId;
+    }
+
+    webContents.stop();
+    this.currentState = {
+      ...this.currentState,
+      isLoading: false,
+    };
+    this.emitStateChange();
+    return true;
+  }
+
+  /**
    * Queries the current navigation capabilities for the active WebContents.
    *
    * @param tabId Optional tab identifier.
@@ -358,6 +430,16 @@ export class NavigationController {
       return this.getCapabilities(tabId);
     });
 
+    this.ipc.handle('navigation:reload', async (_event, ...args: unknown[]) => {
+      const options = args[0] as ReloadOptions | undefined;
+      return this.reload(options);
+    });
+
+    this.ipc.handle('navigation:stop', async (_event, ...args: unknown[]) => {
+      const tabId = typeof args[0] === 'string' ? args[0] : undefined;
+      return this.stop(tabId);
+    });
+
     this.isIpcRegistered = true;
   }
 
@@ -374,6 +456,8 @@ export class NavigationController {
     this.ipc.removeHandler('navigation:goBack');
     this.ipc.removeHandler('navigation:goForward');
     this.ipc.removeHandler('navigation:getCapabilities');
+    this.ipc.removeHandler('navigation:reload');
+    this.ipc.removeHandler('navigation:stop');
 
     this.isIpcRegistered = false;
   }
